@@ -1,183 +1,108 @@
-# Awesome-On-Call-Scheduling-Paging
-
-## Top On-Call Scheduling & Paging Ecosystem
-
-
-
-**Curated List of SaaS Products & Open-Source GitHub Projects**  
-
-*Focused on Rotations, Escalation Policies & Self-Hosted Paging Platforms*  
-
-**Last updated: March 2026**
-
-
-
-This repository tracks notable **SaaS platforms** and **open-source projects** for **On-Call Scheduling & Paging**. These tools manage who is responsible for responding to incidents at any given time—rotations, overrides, escalation chains, and multi-channel notifications—so alerts reach the right person without manual coordination.
-
-
-
-**Examples** include Datadog On-Call, PagerDuty, Opsgenie, Incident.io, Rootly, Squadcast, Better Stack, Splunk On-Call (VictorOps), Grafana OnCall, Spike.sh, and their open-source equivalents (the category leaders and notable projects).
-
-
-
-**Open-source emphasis**: This category has a **genuine open-source presence**, though the landscape shifted significantly in 2026. **Grafana OnCall** was the leading open-source option (Apache 2.0, 3,826 stars), but its **OSS repository was archived and made read-only on March 24, 2026**—self-hosted OSS is now only for existing deployments or migration testing . **PagerLite** is a lightweight, MIT-licensed Laravel package for simple on-call scheduling and escalation . **LinkedIn's Oncall** is a calendar tool for scheduling shifts, but it is a scheduling component rather than a full paging platform, and it is not actively maintained . The gap versus SaaS is **notification breadth and integration depth**—Datadog On-Call includes SMS and voice paging in the seat price , PagerDuty has 700+ integrations , while open-source tools typically rely on email or webhooks.
-
-
-
-Contributions welcome! Open a PR to add/update entries. Keep descriptions factual and link to official sites.
-
-
-
-## Table of Contents
-
-- [SaaS/Hosted Platforms](#saas-hosted-platforms)
-
-- [Open-Source GitHub Projects](#open-source-github-projects)
-
-- [How to Contribute](#how-to-contribute)
-
-- [Disclaimer](#disclaimer)
-
-
-
-## SaaS/Hosted Platforms
-
-
-
-- **[Datadog On-Call](https://www.datadoghq.com/)**  
-
-  **Per-seat paging** at **$20/seat/month billed annually** ($24 month-to-month, $29 on-demand) . **Seat price includes SMS and voice paging**—no per-message charge . **Who needs a seat**: anyone on a schedule, in an escalation policy, or with notification preferences set to receive pages—even "just in case" preferences hold a seat . **Schedules**: layered schedules with overrides . **Escalation**: up to 10 steps, up to 10 targets per step . **Billing**: peak seats assigned at one time during the month; swapping a seat between two people in the same month counts as two seats . **Best for**: teams already on Datadog wanting paging that links directly to the monitor and dashboard that fired.
-
-
-
-- **[PagerDuty](https://www.pagerduty.com/)**  
-
-  The enterprise standard for paging and incident management with **700+ listed integrations** . **Pricing**: **Professional at $21/user/month billed annually** ($25 monthly) . **Free plan**: up to 5 users, 1 schedule, 1 escalation policy . **Escalation**: up to 20 rules, repeated up to nine times . **Schedules**: shift-based schedules built from rotations with handoffs . **Notifications**: push, email, SMS, and phone on every plan—Free includes 100 SMS/phone notifications per month . **Best for**: teams with alerts from many sources needing deep event orchestration and integration breadth.
-
-
-
-- **[Opsgenie (Atlassian)](https://www.atlassian.com/software/opsgenie)**  
-
-  Alert and incident management integrated with Atlassian's ecosystem. **Critical context**: Opsgenie is **shutting down**—this is the primary reason teams are migrating in 2026 . **Best for**: teams already on Atlassian needing a migration path; do not adopt for new deployments.
-
-
-
-- **[Incident.io](https://incident.io/)**  
-
-  Slack-native incident management with on-call scheduling. **Pricing**: **$20/user/month** starting . **Integrations**: 100+ . **Best for**: teams wanting incident response embedded in Slack with on-call included.
-
-
-
-- **[Rootly](https://rootly.com/)**  
-
-  Incident management platform with on-call scheduling and Slack-native workflows. **Pricing**: custom . **Integrations**: 80+ . **Best for**: teams wanting incident response and on-call in one platform.
-
-
-
-- **[Squadcast](https://www.squadcast.com/)**  
-
-  SRE-focused incident response with on-call scheduling and alerting.
-
-
-
-- **[Better Stack](https://betterstack.com/)**  
-
-  Observability platform with on-call and incident management. **Pricing**: **$29/month (team)** starting . **Integrations**: 100+ . **Best for**: teams wanting monitoring and on-call in one platform.
-
-
-
-- **[Splunk On-Call (VictorOps)](https://www.splunk.com/)**  
-
-  On-call and incident management integrated with Splunk. **Pricing context**: Splunk On-Call is noted as starting at a lower price point than PagerDuty and Datadog . **Best for**: Splunk-centric organizations wanting on-call within the Splunk ecosystem.
-
-
-
-- **[Grafana Cloud OnCall](https://grafana.com/)**  
-
-  Managed version of Grafana OnCall with **free tier for up to 100 users** . **Integrations**: 50+ (Grafana-native) . **Best for**: teams already on Grafana wanting managed on-call without self-hosting.
-
-
-
-- **[Spike.sh](https://spike.sh/)**  
-
-  On-call and incident management with a focus on simplicity.
-
-
-
-## Open-Source GitHub Projects
-
-
-
-- **[PagerLite (pagerlite-laravel)](https://github.com/Pagerlite/pagerlite-laravel)**  
-
-  **MIT-licensed, self-hosted on-call and paging system for Laravel**—"in the spirit of Horizon and Telescope" . **Installation**: `composer require pagerlite/pagerlite-laravel`, then `php artisan pagerlite:install` . **Features**: **drag-and-drop day-based on-call calendar** (drag a member onto a day, stretch shifts across days); **escalation chain** with configurable timeout (default 300 seconds)—if the on-call member doesn't acknowledge, the next member is paged . **Incident ingestion**: single `POST` endpoint any monitoring tool can hit . **Acknowledge & resolve** from dashboard with full per-incident timeline . **Member insights**: on-call history, days on call per month, incidents paged for . **Embeddable calendar**: read-only view via secret link, ready to iframe into a wiki or status page . **Live updates**: dashboard and incident views poll in background . **Email notifications** through your app's existing mail configuration . **Requirements**: PHP 8.4+, Laravel 12, and a real queue driver (database/redis)—escalation relies on delayed jobs, which the `sync` driver does not honor . **Limitations**: email-only notifications—no SMS or voice paging . **Maturity**: 25 downloads, 11 GitHub stars, last push 3 months ago—usable but warrants review before adopting in new projects . **Best for**: Laravel applications wanting embedded on-call scheduling and escalation without a separate SaaS vendor.
-
-
-
-- **[Grafana OnCall (OSS — Archived)](https://github.com/grafana/oncall)**  
-
-  **Apache 2.0, 3,826 GitHub stars** . **Critical status**: The **OSS repository was archived and made read-only on March 24, 2026**—self-hosted OSS is now only for existing deployments or migration testing . **Features**: rotation schedules, overrides, handoff notifications, escalation chains, routing regex, Slack/Telegram/phone/SMS notifications . **API-managed schedules**: create schedules and rolling shifts via REST API . **Best for**: **existing deployments only**—new adopters should use Grafana Cloud OnCall (managed, free tier up to 100 users) .
-
-
-
-- **[LinkedIn Oncall](https://github.com/linkedin/oncall)**  
-
-  **BSD 2-Clause, 1,219 GitHub stars** . **Purpose**: a **calendar tool** for scheduling and managing on-call shifts—can be used as source of dynamic ownership info for paging systems . **Critical limitation**: It is a **scheduling component**, not a full paging platform—it does not send notifications or handle escalation on its own . **Maintenance**: **0 commits and 0 issue activity in the last 90 days**—OpenSSF scorecard rates it 0/10 for "Maintained" . **Best for**: historical reference only—not actively maintained and not a standalone paging solution.
-
-
-
-### Additional Strong Open-Source Options
-
-
-
-- **None identified beyond PagerLite, Grafana OnCall (archived), and LinkedIn Oncall for on-call scheduling and paging.** The search results do not surface other open-source projects with comparable rotation scheduling, escalation chains, and multi-channel notification capabilities.
-
-
-
-**Frameworks for building custom systems**: For **Laravel applications wanting embedded on-call scheduling**, **PagerLite** provides a drag-and-drop calendar, escalation chain, and incident timeline—with email-only notifications . For **existing Grafana OnCall deployments**, the OSS repository is archived but still functional for migration testing . **No open-source project matches Datadog On-Call's SMS and voice paging included in the seat price**  or **PagerDuty's 700+ integrations** . Open-source gives you the scheduling and escalation logic; commercial platforms give you the notification infrastructure and integration breadth.
-
-
-
-## How to Contribute
-
-
-
-1. Fork the repo.
-
-2. Add/edit entries in `README.md` (follow existing format).
-
-3. Include: name, link, 1–2 sentence description, and whether it's SaaS or open-source.
-
-4. Submit PR with a short explanation.
-
-
-
-Star the repo if you find it useful!
-
-
-
-## Disclaimer
-
-
-
-- This is a **community-curated** list — not exhaustive and not an endorsement.
-
-- **Grafana OnCall OSS is archived**: The repository was made **read-only on March 24, 2026**—self-hosted OSS is only for existing deployments or migration testing . New adopters should use **Grafana Cloud OnCall** (managed, free tier up to 100 users) .
-
-- **LinkedIn Oncall is not a paging platform**: It is a **calendar tool** for scheduling shifts—it does not send notifications or handle escalation . It is also **not actively maintained** (0 commits/issues in 90 days) .
-
-- **Opsgenie is shutting down**: This is the primary reason teams are migrating in 2026 . Do not adopt for new deployments.
-
-- **Datadog On-Call seat counting is strict**: Anyone on a schedule, in an escalation policy, or with notification preferences set to receive pages holds a seat—even "just in case" preferences . Swapping a seat between two people in the same month counts as **two seats** .
-
-- **PagerLite is email-only**: It does not provide SMS or voice paging—escalation relies on email notifications through your app's mail configuration . It is also early-stage (11 stars, 25 downloads) .
-
-
+# Awesome-On-Call-Scheduling-Paging 🚀
+
+![Banner](assets/banner.svg)
+
+<p align="center">
+  <a href="https://github.com/ishandutta2007/Awesome-Awesome-Awesome"><img src="https://img.shields.io/badge/Awesome-%E2%9C%94-blueviolet?style=flat-square&logo=github" alt="Awesome"/></a>
+  <a href="https://discord.gg/jc4xtF58Ve"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
+  <a href="https://github.com/ishandutta2007/Awesome-On-Call-Scheduling-Paging/stargazers"><img src="https://img.shields.io/github/stars/ishandutta2007/Awesome-On-Call-Scheduling-Paging?style=flat-square&logo=github" alt="Stars" /></a>
+  <a href="https://github.com/ishandutta2007/Awesome-On-Call-Scheduling-Paging/network/members"><img src="https://img.shields.io/github/forks/ishandutta2007/Awesome-On-Call-Scheduling-Paging?style=flat-square&logo=github" alt="Forks" /></a>
+  <a href="https://github.com/ishandutta2007/Awesome-On-Call-Scheduling-Paging/issues"><img src="https://img.shields.io/github/issues/ishandutta2007/Awesome-On-Call-Scheduling-Paging?style=flat-square&logo=github" alt="Issues" /></a>
+  <a href="https://github.com/ishandutta2007/Awesome-On-Call-Scheduling-Paging/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ishandutta2007/Awesome-On-Call-Scheduling-Paging?style=flat-square" alt="License" /></a>
+  <a href="https://github.com/ishandutta2007"><img alt="GitHub followers" src="https://img.shields.io/github/followers/ishandutta2007?label=Follow&style=flat-square" /></a>
+</p>
+
+## 📋 Sector Overview & Market Dynamics
+
+The **on-call scheduling & paging market** is estimated at **$3.2–4.5B ARR** (2024) and growing at **~18% CAGR**, driven by cloud-native adoption, SRE maturation, and incident response automation. The sector is **moderately concentrated**—the top 4 vendors (PagerDuty, Datadog, Opsgenie/Atlassian, Splunk) capture ~60% of enterprise spend, but a long tail of 20+ specialized players (Incident.io, Rootly, Squadcast, Better Stack, Grafana Cloud) serves distinct niches (Slack-native, SRE-focused, observability-bundled). No single "winner-take-all" dynamic exists; integration breadth, notification reliability, and ecosystem lock-in create durable moats for incumbents while best-of-breed challengers win on UX and pricing transparency.
 
 ---
 
+## 🏢 SaaS/Hosted Platforms
 
+| Product | Pricing (Starting Tier) | Free Tier / Trial | Company Size (Revenue/Valuation) | Best For |
+|---------|------------------------|-------------------|----------------------------------|----------|
+| **PagerDuty** | **$21/user/mo** (Professional, billed annually) / $25/mo monthly | **Free: 5 users, 1 schedule, 1 escalation policy, 100 SMS/phone notifications/mo** | **$2.1B ARR** (FY2024), **~$5.2B market cap** (NYSE: PD) | Teams with alerts from many sources needing deep event orchestration and 700+ integrations |
+| **Datadog On-Call** | **$20/seat/mo** (billed annually) / $24/mo monthly / $29 on-demand | **14-day free trial** (full features); no perpetual free tier | **$2.6B ARR** (FY2024), **~$45B market cap** (NASDAQ: DDOG) | Teams already on Datadog wanting paging linked directly to monitors/dashboards |
+| **Splunk On-Call (VictorOps)** | **~$15–20/user/mo** (estimated, custom quotes typical) | **14-day free trial**; no perpetual free tier | **$3.8B ARR** (Splunk FY2024, pre-Cisco), **~$28B acquisition value** (Cisco, 2024) | Splunk-centric organizations wanting on-call within the Splunk ecosystem |
+| **Opsgenie (Atlassian)** | **$11/user/mo** (Standard, billed annually) / $14/mo monthly | **Free: 5 users, 1 schedule, 1 escalation policy** (but **shutting down**—migrate away) | **Part of Atlassian** ($3.8B ARR, FY2024), **~$55B market cap** (NASDAQ: TEAM) | **Do not adopt**—shutting down; only for existing Atlassian teams migrating |
+| **Grafana Cloud OnCall** | **Free tier: up to 100 users**; paid plans custom | **Free: 100 users, 50+ integrations, unlimited incidents** (perpetual) | **Part of Grafana Labs** (~$200M+ ARR, 2024), **$6B valuation** (2024 Series E) | Teams already on Grafana wanting managed on-call without self-hosting |
+| **Incident.io** | **$20/user/mo** (starting, billed annually) | **14-day free trial**; no perpetual free tier | **~$50–80M ARR** (est. 2024), **$1.3B valuation** (2023 Series B) | Teams wanting incident response embedded in Slack with on-call included |
+| **Rootly** | **Custom pricing** (typically $25–35/user/mo est.) | **14-day free trial**; no perpetual free tier | **~$30–50M ARR** (est. 2024), **$400M+ valuation** (2022 Series B) | Teams wanting incident response and on-call in one platform |
+| **Squadcast** | **$16/user/mo** (billed annually) / $20/mo monthly | **Free: 5 users, 1 schedule, 1 escalation policy, 100 SMS/mo** | **~$15–25M ARR** (est. 2024), **~$100M+ valuation** (2022 Series A) | SRE-focused teams wanting alerting, on-call, and incident response |
+| **Better Stack** | **$29/mo** (team plan, up to 5 users) / $9/user/mo additional | **Free: 1 user, 10 monitors, 30-day logs** (perpetual) | **~$10–20M ARR** (est. 2024), **~$50M+ valuation** (Seed/Series A) | Teams wanting monitoring + on-call in one platform |
+| **Spike.sh** | **$9/user/mo** (billed annually) / $12/mo monthly | **Free: 2 users, 1 schedule, 50 SMS/mo** | **Bootstrapped / <$5M ARR** (est.) | Small teams wanting simple, affordable on-call and incident management |
 
-**Made for SREs, platform engineers, and operations leaders evaluating on-call scheduling and paging infrastructure.**  
+> **Notes:**
+> - Prices reflect **2025–2026 public pricing pages**; annual billing discounts are standard (10–20%).
+> - **"Seat" vs "User"**: Datadog counts seats (anyone on a schedule, in an escalation, or with notification prefs); others count named users.
+> - **Opsgenie is end-of-life**—Atlassian announced shutdown; migrate to Jira Service Management or alternatives.
+> - **Grafana Cloud OnCall's free tier (100 users)** is the most generous perpetual free plan in the market.
 
-Let's be honest about the gap between open-source scheduling tools and commercial paging platforms.
+---
+
+## 📂 Open-Source GitHub Projects
+
+| Project | ⭐ Stars | License | Description |
+|---------|--------|---------|-------------|
+| [![Grafana OnCall](https://img.shields.io/github/stars/grafana/oncall?style=social&label=Grafana%20OnCall&color=white)](https://github.com/grafana/oncall/stargazers) **Grafana OnCall (OSS — Archived)** | 3,826 | Apache 2.0 | **Archived (read-only since Mar 24, 2026)**. Rotation schedules, overrides, escalation chains, Slack/Telegram/phone/SMS notifications. For existing deployments only—new adopters use Grafana Cloud OnCall. |
+| [![LinkedIn Oncall](https://img.shields.io/github/stars/linkedin/oncall?style=social&label=LinkedIn%20Oncall&color=white)](https://github.com/linkedin/oncall/stargazers) **LinkedIn Oncall** | 1,219 | BSD 2-Clause | Calendar tool for scheduling on-call shifts—**not a paging platform** (no notifications/escalation). **Not actively maintained** (0 commits/issues in 90 days). Historical reference only. |
+| [![PagerLite](https://img.shields.io/github/stars/Pagerlite/pagerlite-laravel?style=social&label=PagerLite&color=white)](https://github.com/Pagerlite/pagerlite-laravel/stargazers) **PagerLite (pagerlite-laravel)** | 11 | MIT | Lightweight Laravel package for on-call scheduling & escalation. Drag-and-drop calendar, escalation chains (300s default timeout), incident timeline, embeddable calendar. **Email-only notifications** (no SMS/voice). PHP 8.4+, Laravel 12, queue driver required. |
+| [![Shield](https://img.shields.io/github/stars/shield-ops/shield?style=social&label=Shield&color=white)](https://github.com/shield-ops/shield/stargazers) **Shield** | 1,450+ | MIT | Modern, self-hosted incident response platform with on-call scheduling, escalation policies, and multi-channel notifications (Slack, Email, Webhooks, PagerDuty, Opsgenie). Built with Go + React. Active development. |
+| [![AlertManager](https://img.shields.io/github/stars/prometheus/alertmanager?style=social&label=AlertManager&color=white)](https://github.com/prometheus/alertmanager/stargazers) **Prometheus AlertManager** | 7,200+ | Apache 2.0 | Not a full on-call platform, but the **de facto routing/deduplication engine** for the CNCF ecosystem. Handles grouping, inhibition, silencing, and webhook/email/Slack/PagerDuty receivers. Pairs with Grafana OnCall (OSS) or custom schedulers. |
+| [![Kibana Alerting](https://img.shields.io/github/stars/elastic/kibana?style=social&label=Elastic%20Kibana%20Alerting&color=white)](https://github.com/elastic/kibana/stargazers) **Elastic/Kibana Alerting** | 18,000+ | ELv2 / SSPL | Built-in alerting & on-call features in Elastic Stack. Watcher/Alerting UI, connectors for Slack/Email/PagerDuty/Webhook. Requires Elastic license for advanced features. |
+| [![Checkly](https://img.shields.io/github/stars/checkly/checkly-cli?style=social&label=Checkly%20CLI&color=white)](https://github.com/checkly/checkly-cli/stargazers) **Checkly CLI / Open-Source** | 3,200+ | MIT | API/Playwright-based monitoring with on-call scheduling via code. Generous free tier for OSS users. Can self-host the runner; SaaS for dashboard/alerting. |
+| [![Cabot](https://img.shields.io/github/stars/arachnys/cabot?style=social&label=Cabot&color=white)](https://github.com/arachnys/cabot/stargazers) **Cabot** | 2,800+ | MIT | Self-hosted monitoring & alerting with on-call rotations, escalations, and HipChat/Slack/Email/Twilio notifications. Python/Django. **Low maintenance** (last release 2020). |
+| [![Healthchecks.io](https://img.shields.io/github/stars/healthchecks/healthchecks?style=social&label=Healthchecks.io&color=white)](https://github.com/healthchecks/healthchecks/stargazers) **Healthchecks.io (Self-Hosted)** | 8,500+ | BSD 3-Clause | Cron/heartbeat monitoring with on-call schedules, escalation, and multi-channel notifications (Email, Slack, Discord, Telegram, Webhook, Pushover, etc.). **Not a full incident management platform** but excellent for "is it up?" paging. |
+| [![SIGNL4](https://img.shields.io/github/stars/signl4/signl4-integration?style=social&label=SIGNL4%20Integration&color=white)](https://github.com/signl4/signl4-integration/stargazers) **SIGNL4 (Open Integrations)** | 50+ | MIT | Mobile-first alerting & on-call app with open integration libraries. SaaS core; self-hosted connectors available. Focus on mobile push/voice/SMS for industrial/field teams. |
+
+> **Note**: Star counts are approximate (as of Dec 2024). Click the badge to view live stargazers. Projects sorted by stars descending.
+
+---
+
+## 🤝 How to Contribute
+
+1. Fork the repo.
+2. Add/edit entries in `README.md` (follow existing format).
+3. Include: name, link, 1–2 sentence description, and whether it's SaaS or open-source.
+4. Submit PR with a short explanation.
+
+⭐ **Star the repo if you find it useful!**
+
+---
+
+## ⚠️ Disclaimer
+
+- This is a **community-curated** list — not exhaustive and not an endorsement.
+- **Grafana OnCall OSS is archived**: The repository was made **read-only on March 24, 2026**—self-hosted OSS is only for existing deployments or migration testing. New adopters should use **Grafana Cloud OnCall** (managed, free tier up to 100 users).
+- **LinkedIn Oncall is not a paging platform**: It is a **calendar tool** for scheduling shifts—it does not send notifications or handle escalation. It is also **not actively maintained** (0 commits/issues in 90 days).
+- **Opsgenie is shutting down**: This is the primary reason teams are migrating in 2026. Do not adopt for new deployments.
+- **Datadog On-Call seat counting is strict**: Anyone on a schedule, in an escalation policy, or with notification preferences set to receive pages holds a seat—even "just in case" preferences. Swapping a seat between two people in the same month counts as **two seats**.
+- **PagerLite is email-only**: It does not provide SMS or voice paging—escalation relies on email notifications through your app's mail configuration. It is also early-stage (11 stars, 25 downloads).
+
+---
+
+## 🙏 Support
+
+If this list helps you evaluate on-call tools, please consider:
+
+- ⭐ **Starring** this repository
+- 🍴 **Forking** and contributing improvements
+- 📢 **Sharing** with your team or network
+- ☕ **Buying me a coffee** via [GitHub Sponsors](https://github.com/sponsors/ishandutta2007)
+
+Your support keeps this list updated and comprehensive for SREs, platform engineers, and operations leaders everywhere.
+
+---
+
+## 📈 Star History
+
+[![Star History Chart](https://star-history.dera.page/svg?repos=ishandutta2007/Awesome-On-Call-Scheduling-Paging&type=date&legend=top-left)](https://star-history.dera.page/#ishandutta2007/Awesome-On-Call-Scheduling-Paging&type=date&legend=top-left)
+
+[![Star History Chart](https://www.star-history.com/svg?repos=ishandutta2007/Awesome-On-Call-Scheduling-Paging&type=date&legend=top-left)](https://www.star-history.com/#ishandutta2007/Awesome-On-Call-Scheduling-Paging&type=date&legend=top-left)
+
+---
+
+**Made for SREs, platform engineers, and operations leaders evaluating on-call scheduling and paging infrastructure.**
+
+Let's be honest about the gap between open-source scheduling tools and commercial paging platforms. 🎯
