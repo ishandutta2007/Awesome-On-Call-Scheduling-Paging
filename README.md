@@ -43,7 +43,7 @@ The **on-call scheduling & paging market** is estimated at **$3.2–4.5B ARR** (
 
 ## 📂 Open-Source GitHub Projects
 
-| Project | ⭐ Stars | License | Description |
+| Project | ⭐ GitHub_Stars | License | Description |
 |---------|--------|---------|-------------|
 | [![Grafana OnCall](https://img.shields.io/github/stars/grafana/oncall?style=social&label=Grafana%20OnCall&color=white)](https://github.com/grafana/oncall/stargazers) **Grafana OnCall (OSS — Archived)** | 3,826 | Apache 2.0 | **Archived (read-only since Mar 24, 2026)**. Rotation schedules, overrides, escalation chains, Slack/Telegram/phone/SMS notifications. For existing deployments only—new adopters use Grafana Cloud OnCall. |
 | [![LinkedIn Oncall](https://img.shields.io/github/stars/linkedin/oncall?style=social&label=LinkedIn%20Oncall&color=white)](https://github.com/linkedin/oncall/stargazers) **LinkedIn Oncall** | 1,219 | BSD 2-Clause | Calendar tool for scheduling on-call shifts—**not a paging platform** (no notifications/escalation). **Not actively maintained** (0 commits/issues in 90 days). Historical reference only. |
@@ -56,7 +56,7 @@ The **on-call scheduling & paging market** is estimated at **$3.2–4.5B ARR** (
 | [![Healthchecks.io](https://img.shields.io/github/stars/healthchecks/healthchecks?style=social&label=Healthchecks.io&color=white)](https://github.com/healthchecks/healthchecks/stargazers) **Healthchecks.io (Self-Hosted)** | 8,500+ | BSD 3-Clause | Cron/heartbeat monitoring with on-call schedules, escalation, and multi-channel notifications (Email, Slack, Discord, Telegram, Webhook, Pushover, etc.). **Not a full incident management platform** but excellent for "is it up?" paging. |
 | [![SIGNL4](https://img.shields.io/github/stars/signl4/signl4-integration?style=social&label=SIGNL4%20Integration&color=white)](https://github.com/signl4/signl4-integration/stargazers) **SIGNL4 (Open Integrations)** | 50+ | MIT | Mobile-first alerting & on-call app with open integration libraries. SaaS core; self-hosted connectors available. Focus on mobile push/voice/SMS for industrial/field teams. |
 
-> **Note**: Star counts are approximate (as of Dec 2024). Click the badge to view live stargazers. Projects sorted by stars descending.
+> **Note**: Stars_Counts are approximate (as of Dec 2024). Click the badge to view live stargazers. Projects sorted by GitHub_Stars descending.
 
 ---
 
